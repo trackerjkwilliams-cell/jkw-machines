@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>JKW Machine Search</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#092049">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--navy:#092049;--yel:#F8D930;--blk:#092049;--bg:#eef1f6;--card:#fff;--ink:#092049;--mut:#5b6580;--line:#d5dbe8;--soft:#f3f5f9;--red:#c62828;--grn:#1b7f3b;--link:#13306b;--sh:0 2px 8px rgba(9,32,73,.12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(248,217,48,.75)}
+[hidden]{display:none!important}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:0 18px;font-weight:800;min-height:48px}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--navy)}
+input,select,textarea{width:100%;min-height:44px;border:2px solid #b8c1d6;border-radius:12px;background:#fff;color:var(--ink);padding:8px 12px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#fff;border-bottom:6px solid var(--yel);position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:14px;padding-block:10px}.top svg{height:50px;width:auto;flex:none}
+h1{font-size:23px}h1 small{display:block;font-size:15px;font-weight:600;color:var(--mut)}
+.usr{margin-left:auto;display:flex;align-items:center;gap:12px;font-weight:700}@media(max-width:620px){.usr span{display:none}.usr .btn{padding:0 12px;font-size:14px}}
+nav{background:var(--navy)}nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#c9d3ea;text-decoration:none;font-weight:800;font-size:18px;padding:13px 16px 9px;border-bottom:6px solid transparent}
+nav a[aria-current]{color:#fff;border-bottom-color:var(--yel)}
+nav a:focus-visible{box-shadow:inset 0 0 0 3px var(--yel)}
+#q{min-height:60px;font-size:19px;border-color:var(--navy);border-radius:16px;padding-inline:18px;margin-top:16px}#q::placeholder{color:#6b7590}
+@media(max-width:480px){.top svg{height:40px}h1{font-size:20px}h1 small{font-size:13px}nav a{font-size:16px;padding-inline:12px}}
+</style>
+<header><div class="w top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 791.5 223" role="img" aria-label="JK Williams"><polygon fill="#F8D930" points="354.4,17.9 0,171.9 210.8,205.2 363.6,17.4"/><g fill="#092049"><polygon points="274.2,71.6 278.3,72 292.9,62.3 289.4,62"/><polygon points="302.9,53.5 305.7,53.7 316.1,46.8 314,46.5"/><polygon points="178.4,132 186.9,133.1 218.5,112 211.2,111.4"/><polygon points="234.6,96.6 240.9,97 262.5,82.6 257.3,82.2"/><polygon points="355.5,20.3 355.7,20.4 359.8,17.6"/><polygon points="91.6,186.8 104.7,188 151,157.1 140.2,156.1"/><polygon points="323.2,40.7 325,40.9 333,35.5 331.7,35.3"/><polygon points="339.6,30.4 340.6,30.4 350.6,23.8 350.1,23.7"/><polygon points="473.8,89.5 451.7,142.4 451.5,142.4 449.7,89.5 434.4,89.5 411.5,142.6 411.3,142.6 410.3,89.5 394.4,89.5 399.3,162 415.4,162 437.9,110.2 438.1,110.2 439.9,162 455.8,162 489.8,89.5"/><polygon points="511.5,89.5 497,89.5 494.3,101.4 508.9,101.4"/><polygon points="481.5,162 496.1,162 507.2,109.5 492.7,109.5"/><polygon points="523.3,89.5 507.8,162 522.3,162 537.7,89.5"/><polygon points="549.6,89.5 534.1,162 548.5,162 564,89.5"/><polygon points="590.4,89.5 575.9,89.5 573.2,101.4 587.7,101.4"/><polygon points="560.4,162 574.9,162 586.1,109.5 571.6,109.5"/><path d="M618.9,108.1c-11.9,0-23,4.2-24.9,17.4h13.5c0.9-5.3,5.5-7.7,10.7-7.7c3.7,0,9.1,1.2,9.1,6.4c0,6.7-6.4,6-20,7.6c-12.5,1.5-20.1,7.8-20.1,17.9c0,7.3,5.6,13.8,17.1,13.8c5.9,0,12.1-2.1,16-6.6v5.2h14.4c-0.3-0.9-0.5-2.1-0.5-3c0-2,0.2-5.3,0.7-7.1l4.7-21.1c0.6-3.2,1.1-6.6,1.1-8.8C640.9,110.1,628.2,108.1,618.9,108.1z M623.1,141.9c-1.6,5.7-4.6,11.9-13.5,11.9c-4.2,0-7.9-1.900-7.9-5.9c0-6.6,5.2-7.9,10.7-8.5c4.2-0.3,8.5-0.4,12.2-2.5L623.1,141.9z"/><path d="M717.2,108.1c-6.7,0-14.2,3.8-17.8,9.1c-1.2-6.3-6.4-9.1-12.7-9.1c-7.5,0-14,2.9-18.4,8.8h-0.2l1.6-7.4h-13.8l-11,52.5h14.4l5.9-28.1c1.4-6.4,5.8-14.4,13.5-14.4c3.7,0,6.3,2.4,6.3,5.6c0,1-0.2,2.2-0.4,3.8l-6.9,33.2h14.5l5.9-28.1c1.4-6.4,5.8-14.4,13.5-14.4c3.7,0,6.3,2.4,6.3,5.6c0,1-0.2,2.2-0.4,3.8l-6.9,33.2H725l6.5-30.9c0.6-3.1,1.5-6.5,1.5-9.7C733.1,112.4,725.4,108.1,717.2,108.1z"/><path d="M770.9,130.5l-7.2-2.3c-4.9-1.5-6.6-2.9-6.6-5.3c0-3.8,3.8-5.2,8.8-5.2c5.5,0,8,2.6,8.1,7.1h13.4c0.2-13.5-10-16.8-21.5-16.8c-10.2,0-23.2,4.3-23.2,16.6c0,8.2,4.2,11.1,11.4,13.4l11.1,3.6c3.1,1,5.2,2.1,5.2,5.8c0,4.8-4.8,6.3-9.1,6.3c-5,0-10.4-2.3-10.4-7.1v-1.7h-13.4v2.1c0,12.3,12.1,16.3,22.3,16.3c12.1,0,25-4.9,25-17.9C784.7,136.7,778.6,133.1,770.9,130.5z"/><polygon points="336.2,46.8 321.7,46.8 319,58.7 333.5,58.7"/><path d="M307.1,116.4c-0.7,2.8-1.6,9.4-5.5,9.4c-1.7,0-3.5-0.1-5.2-0.2l-2.4,11.6c2.3,0.1,4.7,0.5,7,0.5c13,0,17.1-5.4,19.5-16.5L332,66.8h-14.4L307.1,116.4z"/><polygon points="374.8,66.8 354,86.4 353.8,86.2 362.2,46.8 347.8,46.8 332.5,119.3 346.9,119.3 350.5,102.2 358,95.8 366.6,119.3 382.5,119.3 369,86.7 392.5,66.8"/></g></svg><h1>Machine search<small>Plant hire rates</small></h1><div class="usr" id="usr" hidden><span id="unm"></span><button class="btn alt" id="out">Sign out</button></div></div></header>
+<nav aria-label="Pages"><div class="w"><a href="#machines" id="nm">Machines</a><a href="#compare" id="nc">JKW v subbie</a><a href="#suppliers" id="ns">Suppliers</a></div></nav>
+<div id="gate"><style>
+#gate{position:fixed;inset:0;background:var(--navy);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#gate form{background:#fff;border-radius:22px;width:min(420px,100%);padding:24px}#gate svg{display:block;height:58px;margin:0 auto 12px}
+#gate h2{text-align:center;font-size:24px;padding-bottom:10px;border-bottom:5px solid var(--yel);margin-bottom:6px}#gate label{display:block;font-weight:800;margin-top:14px}#gate input{margin-top:4px;min-height:56px;font-size:18px}
+#gate .btn{width:100%;margin-top:18px;min-height:56px;font-size:18px}#gate p{margin:12px 0 0}#gerr{color:var(--red);font-weight:700;min-height:22px}#gate .hint{color:var(--mut);font-size:14px}
+</style><form id="gf" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 791.5 223" aria-hidden="true"><polygon fill="#F8D930" points="354.4,17.9 0,171.9 210.8,205.2 363.6,17.4"/><g fill="#092049"><polygon points="274.2,71.6 278.3,72 292.9,62.3 289.4,62"/><polygon points="302.9,53.5 305.7,53.7 316.1,46.8 314,46.5"/><polygon points="178.4,132 186.9,133.1 218.5,112 211.2,111.4"/><polygon points="234.6,96.6 240.9,97 262.5,82.6 257.3,82.2"/><polygon points="355.5,20.3 355.7,20.4 359.8,17.6"/><polygon points="91.6,186.8 104.7,188 151,157.1 140.2,156.1"/><polygon points="323.2,40.7 325,40.9 333,35.5 331.7,35.3"/><polygon points="339.6,30.4 340.6,30.4 350.6,23.8 350.1,23.7"/><polygon points="473.8,89.5 451.7,142.4 451.5,142.4 449.7,89.5 434.4,89.5 411.5,142.6 411.3,142.6 410.3,89.5 394.4,89.5 399.3,162 415.4,162 437.9,110.2 438.1,110.2 439.9,162 455.8,162 489.8,89.5"/><polygon points="511.5,89.5 497,89.5 494.3,101.4 508.9,101.4"/><polygon points="481.5,162 496.1,162 507.2,109.5 492.7,109.5"/><polygon points="523.3,89.5 507.8,162 522.3,162 537.7,89.5"/><polygon points="549.6,89.5 534.1,162 548.5,162 564,89.5"/><polygon points="590.4,89.5 575.9,89.5 573.2,101.4 587.7,101.4"/><polygon points="560.4,162 574.9,162 586.1,109.5 571.6,109.5"/><path d="M618.9,108.1c-11.9,0-23,4.2-24.9,17.4h13.5c0.9-5.3,5.5-7.7,10.7-7.7c3.7,0,9.1,1.2,9.1,6.4c0,6.7-6.4,6-20,7.6c-12.5,1.5-20.1,7.8-20.1,17.9c0,7.3,5.6,13.8,17.1,13.8c5.9,0,12.1-2.1,16-6.6v5.2h14.4c-0.3-0.9-0.5-2.1-0.5-3c0-2,0.2-5.3,0.7-7.1l4.7-21.1c0.6-3.2,1.1-6.6,1.1-8.8C640.9,110.1,628.2,108.1,618.9,108.1z M623.1,141.9c-1.6,5.7-4.6,11.9-13.5,11.9c-4.2,0-7.9-1.900-7.9-5.9c0-6.6,5.2-7.9,10.7-8.5c4.2-0.3,8.5-0.4,12.2-2.5L623.1,141.9z"/><path d="M717.2,108.1c-6.7,0-14.2,3.8-17.8,9.1c-1.2-6.3-6.4-9.1-12.7-9.1c-7.5,0-14,2.9-18.4,8.8h-0.2l1.6-7.4h-13.8l-11,52.5h14.4l5.9-28.1c1.4-6.4,5.8-14.4,13.5-14.4c3.7,0,6.3,2.4,6.3,5.6c0,1-0.2,2.2-0.4,3.8l-6.9,33.2h14.5l5.9-28.1c1.4-6.4,5.8-14.4,13.5-14.4c3.7,0,6.3,2.4,6.3,5.6c0,1-0.2,2.2-0.4,3.8l-6.9,33.2H725l6.5-30.9c0.6-3.1,1.5-6.5,1.5-9.7C733.1,112.4,725.4,108.1,717.2,108.1z"/><path d="M770.9,130.5l-7.2-2.3c-4.9-1.5-6.6-2.9-6.6-5.3c0-3.8,3.8-5.2,8.8-5.2c5.5,0,8,2.6,8.1,7.1h13.4c0.2-13.5-10-16.8-21.5-16.8c-10.2,0-23.2,4.3-23.2,16.6c0,8.2,4.2,11.1,11.4,13.4l11.1,3.6c3.1,1,5.2,2.1,5.2,5.8c0,4.8-4.8,6.3-9.1,6.3c-5,0-10.4-2.3-10.4-7.1v-1.7h-13.4v2.1c0,12.3,12.1,16.3,22.3,16.3c12.1,0,25-4.9,25-17.9C784.7,136.7,778.6,133.1,770.9,130.5z"/><polygon points="336.2,46.8 321.7,46.8 319,58.7 333.5,58.7"/><path d="M307.1,116.4c-0.7,2.8-1.6,9.4-5.5,9.4c-1.7,0-3.5-0.1-5.2-0.2l-2.4,11.6c2.3,0.1,4.7,0.5,7,0.5c13,0,17.1-5.4,19.5-16.5L332,66.8h-14.4L307.1,116.4z"/><polygon points="374.8,66.8 354,86.4 353.8,86.2 362.2,46.8 347.8,46.8 332.5,119.3 346.9,119.3 350.5,102.2 358,95.8 366.6,119.3 382.5,119.3 369,86.7 392.5,66.8"/></g></svg><h2 id="gt">Machine search</h2>
+<div id="gl"><label>Username<input id="gu" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Password<input id="gp" name="password" type="password" autocomplete="current-password"></label></div>
+<div id="gn" hidden><p>The office set you a temporary password. Pick your own to carry on. It will work in every JKW app.</p><label>New password<input id="gp1" type="password" autocomplete="new-password"></label><label>New password again<input id="gp2" type="password" autocomplete="new-password"></label></div>
+<button class="btn" id="gb">Sign in</button><p id="gerr" role="alert"></p><p class="hint" id="gh">Use the same login as your other JKW apps. Forgotten it? Ask the office to reset it.</p></form></div>
+<main id="vm">
+<style>
+#cats{display:flex;gap:6px;overflow-x:auto;padding-block:14px 10px;scrollbar-width:thin}
+#cats button{flex:none;border:2px solid var(--navy);background:#fff;border-radius:12px;padding:0 14px;white-space:nowrap;font-weight:700}
+#cats button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:inset 0 -5px 0 var(--yel)}
+#cats small{opacity:.7;font-size:13px;margin-left:4px}
+.fil{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding-block:4px 14px}
+.fil label{font-size:14px;color:var(--mut)}.fil select{margin-top:3px;color:var(--ink)}
+.fil label,.cf label,.fg label{font-weight:700}.fil select.on{border-color:var(--navy);background:#fff4c2;font-weight:800}
+.bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:4px 12px}
+.bar b{font-size:22px}.bar span{color:var(--mut);font-size:15px}.bar i{flex:1}
+@media(max-width:1080px){.fil{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.fil{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#list,#cl{list-style:none;margin:0;padding:0;background:#fff;border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+#list>li+li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px 100px 170px 20px;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 16px}
+.row:focus-visible,button.cr:focus-visible{box-shadow:inset 0 0 0 3px var(--yel)}
+.open,.copen{box-shadow:inset 8px 0 0 var(--yel)}
+.row:hover{background:var(--soft)}
+.nm{font-weight:800;font-size:17px;display:block;overflow-wrap:anywhere}.by{color:var(--mut);font-size:15px;display:block}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:20px;padding:1px 9px;margin-left:6px}
+.own{background:var(--yel);color:var(--blk)}.old{color:var(--red);background:#fde8e8}
+.pr{text-align:right;font-variant-numeric:tabular-nums}.pr b{font-size:24px;font-weight:800;line-height:1.1}.pr span{display:block;color:var(--mut);font-size:14px}
+.chev{width:9px;height:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center}.open .chev{transform:rotate(225deg)}
+.det{padding:6px 16px 18px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 32px}
+.det h3{font-size:18px;margin-bottom:4px}.det p{margin:0 0 6px}.det ul{margin:0;padding-left:18px}.det li{margin-bottom:3px;font-size:15px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:0;font-size:15px}.kv dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.kv dt.hit,.kv dd.hit{background:var(--yel);color:var(--blk)}
+.det a{color:var(--link)}.acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr) auto}.row .sz,.row .hr,.chev{display:none}.det{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:721px){.by .mob{display:none}}
+#more{display:block;margin:18px auto}.msg{padding:32px 20px;max-width:60ch}.msg h2{font-size:26px;margin-bottom:8px}
+footer{color:var(--mut);font-size:14px;padding-block:20px 40px}
+</style>
+<div class="w"><input id="q" type="search" autocomplete="off" aria-label="Search machines" placeholder="Try 14t excavator, posi, water truck 10,000L"><div id="cats" role="group" aria-label="Machine type"></div>
+<div class="fil">
+<label>Size<select id="size"></select></label>
+<label>Hire<select id="hire"><option value="">Wet or dry</option><option value="W">Wet hire</option><option value="D">Dry hire</option></select></label>
+<label>Needs attachment<select id="att"></select></label>
+<label>Supplier<select id="sup"></select></label>
+<label>Show<select id="own"><option value="">Everyone</option><option value="x">Hire companies only</option><option value="j">JKW only</option></select></label>
+<label>Show prices<select id="per"><option value="">As listed</option><option value="hr">Hourly</option><option value="day">Daily</option></select></label>
+<label>Sort by<select id="sort"><option value="">Best match</option><option value="lo">Lowest price</option><option value="hi">Highest price</option><option value="sm">Smallest first</option><option value="bg">Largest first</option></select></label>
+</div>
+<div class="bar"><b id="cnt" role="status">Loading…</b><span id="why"></span><i></i><button class="btn alt" id="clr" hidden>Clear all</button><button class="btn" id="add" hidden>Add machine</button></div>
+<ul id="list"></ul><button class="btn alt" id="more" hidden>Show more</button>
+<footer>All rates exclude GST. Hourly and daily prices are converted using an 8 hour day and a 5 day week. Float, fuel levies and travel are on top. Check the price with the supplier before you book.</footer></div>
+</main>
+<main id="vc" hidden>
+<style>
+#vc .w{padding-bottom:40px}#vc .cwarn{background:#fde8e8;color:var(--red);font-weight:700;border-radius:14px;padding:10px 14px;margin-top:12px;max-width:none}#cwarn a{color:inherit}.ch{padding-block:22px 6px}.ch h2{font-size:clamp(26px,3.4vw,36px);max-width:26ch}.ch p{margin:8px 0 0;color:var(--mut);max-width:70ch}
+.cf{display:grid;grid-template-columns:repeat(4,minmax(0,220px));gap:10px;padding-block:14px}.cf label{font-size:14px;color:var(--mut)}.cf select,.cf input{margin-top:3px;color:var(--ink)}
+.cg{font-size:14px;color:var(--mut)}.cr{display:grid;grid-template-columns:minmax(0,1.3fr) 86px 86px 86px minmax(0,1.2fr) 150px 20px;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 16px}
+.cg.cr{padding-block:6px;font-weight:700}#cl>div+div{border-top:1px solid var(--line)}button.cr:hover{background:var(--soft)}
+.cr .n{font-size:21px;font-weight:800;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums}.cg span.rt{text-align:right}.n small{display:none}
+.df{text-align:right;font-variant-numeric:tabular-nums}.df b{font-size:21px;font-weight:800;line-height:1.1;display:block}.df span{font-size:14px;color:var(--mut)}
+.win{color:var(--grn)}.lose{color:var(--red)}
+.st{position:relative;height:26px}.st i{position:absolute;top:11px;height:4px;background:#b8c1d6;border-radius:2px}.st u{position:absolute;top:7px;width:3px;height:12px;background:var(--ink);transform:translateX(-50%)}.st b{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;background:var(--yel);border:2px solid var(--ink);transform:translateX(-50%)}
+.copen .chev{transform:rotate(225deg)}.cd{padding:6px 16px 18px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px}.cd h3{font-size:18px;margin-bottom:4px}.cd p{margin:6px 0 0;font-size:15px}
+.ct{width:100%;border-collapse:collapse;font-size:15px}.ct td{padding:5px 0;border-top:1px solid var(--line);vertical-align:top}.ct td+td{text-align:right;padding-left:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.ct small{display:block;color:var(--mut);font-size:13px}
+#cx{margin-top:14px;background:#fff;border-radius:18px;box-shadow:var(--sh);padding:16px 18px}#cx:empty{display:none}#cx h3{font-size:22px;margin-bottom:6px}#cx ul{padding-left:18px;margin:0;columns:2 300px}.cn{color:var(--mut);font-size:14px;max-width:80ch}
+@media(max-width:860px){.cr{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}.cg.cr,.cr .chev{display:none}.cr .cl{grid-column:1/-1}.cr .n{text-align:left}.n small{display:block;font-size:13px;font-weight:600;color:var(--mut)}.st{grid-column:1/2}.df{grid-column:2/-1}.cd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="w"><div class="ch"><h2 id="chd" role="status">Loading…</h2><p id="csub"></p><p id="cwarn" class="cwarn" hidden></p></div>
+<div class="cf"><label>Hire<select id="c-h"><option value="W">Wet hire</option><option value="D">Dry hire, by the day</option><option value="K">Dry hire, by the week</option></select></label>
+<label>Compare with<select id="c-v"><option value="mid">Typical subbie</option><option value="lo">Cheapest subbie</option></select></label>
+<label>Show prices<select id="c-p"><option value="hr">Hourly</option><option value="day">Daily</option></select></label>
+<label><span id="c-nl">Hours of work</span><input id="c-n" type="number" min="1" step="1" value="40" inputmode="numeric"></label></div>
+<div class="cr cg" aria-hidden="true"><span>Machine class</span><span class="rt">JKW</span><span class="rt">Cheapest</span><span class="rt">Typical</span><span>Yellow dot is JKW, line is the subbie range</span><span class="rt">Difference</span><span></span></div>
+<div id="cl"></div><div id="cx"></div>
+<p class="cn">All rates exclude GST. Daily means 8 hours. JKW is the average internal rate of our machines in that class. Typical is the middle subbie rate, using each supplier's lowest rate for the class. Float, travel, fuel levies, minimum hire and time our own machine sits idle are not counted. The JKW list gives no sizes, so excavator, dump truck, roller, posi and water truck classes are matched by model and are approximate.</p></div>
+</main>
+<main id="vs" hidden>
+<style>
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;list-style:none;padding:0;margin:0}
+.sg li.s{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:16px 18px}.sg h2{font-size:23px}.sg p{margin:4px 0;font-size:15px}.sg a{color:var(--link)}
+.sg details{font-size:15px;margin-block:6px}.sg summary{cursor:pointer;padding-block:10px;font-weight:600}.sg ul{padding-left:18px;margin:0}.sg .bad{color:var(--red);font-weight:600}
+.sg li.s{cursor:pointer;transition:box-shadow .15s}.sg li.s:hover{box-shadow:0 0 0 3px var(--yel),var(--sh)}.tn{background:none;border:0;padding:0;font:inherit;text-align:left;min-height:0}
+#sp{padding:16px 0 40px}#sp .sh{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:16px 18px;margin:12px 0}#sp .sh h2{font-size:28px}#sp .sh p{margin:4px 0}#sp .sh a{color:var(--link)}#sp .bad{color:var(--red);font-weight:700}#sp details.ty{background:#fff;border-radius:18px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}#sp details.ty>summary{cursor:pointer;font-weight:800;font-size:19px;padding:14px 16px}#sp details.ty>summary small{color:var(--mut);font-size:15px;margin-left:6px}#sp ul.eq{list-style:none;margin:0;padding:0}#sp ul.eq>li{border-top:1px solid var(--line)}#sp input{max-width:420px}
+.sbar{position:sticky;top:76px;z-index:3;background:var(--bg);padding-block:12px}@media(max-width:480px){.sbar{top:66px}}
+.sg .hd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.sw{flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font-weight:800;font-size:15px}.sw i{width:52px;height:30px;border-radius:15px;background:#b8c1d6;position:relative;transition:background .15s}.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.sw[aria-checked=true] i{background:var(--grn)}.sw[aria-checked=true] i::after{left:25px}
+.sg li.gh{grid-column:1/-1;margin-top:10px}.gh h2{font-size:24px}.gh p{color:var(--mut);max-width:75ch}.sg .cs{font-weight:700;margin:6px 0}.sg .good{color:var(--grn)}.sg .soon{color:#8a5200}.btn.yel{background:var(--yel);color:var(--navy)}
+.sg li.offs{background:#e3e7f0;box-shadow:none}
+.sg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+</style>
+<div class="w"><div class="bar sbar"><b id="scnt"></b><span id="smsg" role="status">Rates need confirming every 6 months. Suppliers past that switch off by themselves.</span><i></i><button class="btn alt" id="allon" hidden>Switch all on</button><button class="btn" id="adds" hidden>Add supplier</button></div><ul class="sg" id="sl"></ul><div id="sp" hidden></div><div style="height:40px"></div></div>
+</main>
+<dialog id="dlg">
+<style>
+dialog{border:0;border-radius:22px;background:#fff;color:var(--ink);width:min(680px,calc(100vw - 24px));padding:22px;max-height:92vh}dialog::backdrop{background:rgba(9,32,73,.6)}
+dialog h2{font-size:26px;margin-bottom:14px;padding-bottom:10px;border-bottom:5px solid var(--yel)}.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fg label{font-size:14px;color:var(--mut)}.fg .f{grid-column:1/-1}.fg input,.fg select,.fg textarea{margin-top:3px;color:var(--ink)}
+.end{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}#err{color:var(--red);font-weight:600;margin:10px 0 0}
+</style>
+<form id="fm"><h2 id="dt"></h2><div class="fg" id="fg"></div><p id="err" role="alert"></p><div class="end"><button type="button" class="btn alt" id="del">Delete</button><span style="flex:1"></span><button type="button" class="btn alt" id="can">Cancel</button><button class="btn" id="sav">Save</button></div></form></dialog>
+<script>
+const API_URL='https://script.google.com/macros/s/AKfycbxj9dDO856cXgwaFocjEh6AGqi6kDLtelAPjGmYhJ0XlSKpdxpEaTt-udMMLBnRMog/exec';
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const C=[['exc','Excavators','digger'],['combo','Excavator combos','digger excavator bobcat posi combo'],['posi','Bobcats and posi tracks','skid steer pozi loader positrack compact track ctl'],['loader','Loaders and backhoes','wheel loader front end'],['drott','Drotts','track loader traxcavator'],['dozer','Dozers','bulldozer'],['grader','Graders',''],['scraper','Scrapers',''],['comp','Compactors','pad foot 815 825'],['roller','Rollers','pad foot smooth drum'],['dump','Dump trucks','moxy moxi articulated adt dumper'],['tip','Tippers and truck and dogs','bogie body truck'],['water','Water trucks','water cart tanker'],['float','Floats and transport','low loader mobilisation'],['vac','Vacuum trucks','vac ndd hydro excavation sucker'],['sweep','Sweepers','street road broom'],['pipe','Pipe, CCTV and locating','drain cleaner jetter camera testing service locator'],['pave','Kerb machines and trimmers','paver kerb'],['gps','GPS and UTS','machine guidance'],['att','Attachments','excavator skid steer'],['svc','Site services',''],['lab','Labour','operator worker labourer'],['veh','Vehicles and trailers',''],['power','Pumps, power and lighting',''],['access','Access and lifting','ewp'],['site','Sheds, fencing and traffic',''],['tool','Tools and small plant','']];
+const CN=Object.fromEntries(C.map(c=>[c[0],c[1]])),CO=Object.fromEntries(C.map((c,i)=>[c[0],i])),CS=Object.fromEntries(C.map(c=>[c[0],c[2]]));
+const AS={Rockbreaker:'rock breaker hammer jackhammer','Auger':'post hole borer phb','Compaction wheel':'comp wheel compactor wheel',Broom:'sweeper','Sieve bucket':'shaker allu',GPS:'guidance'};
+const TS=[['0-3.4','Under 3.5 t'],['3.5-6.5','3.5 to 6.5 t'],['7-10','7 to 10 t'],['11-16','11 to 16 t'],['17-22','17 to 22 t'],['23-28','23 to 28 t'],['29-34','29 to 34 t'],['35-999','35 t and over']],LS=[['0-5000','Up to 5,000 L'],['5001-9000','5,000 to 9,000 L'],['9001-13500','9,000 to 13,500 L'],['13501-99999','Over 13,500 L']];
+const H={W:'Wet hire',D:'Dry hire',C:'Charge-out'},U={hr:'/hr',day:'/day',week:'/week'};
+const F0={q:'',cat:'',size:'',hire:'',att:'',sup:'',own:'',sort:''};let F={...F0},docs={},S={},R=[],shown=60,openId='',edit=false,canC=false,meN='',live=false,lo={},mode=null,cur=[];
+const money=n=>{if(n==null)return'POA';n=Math.round(n*100)/100;return'$'+n.toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+const mu=(v,u)=>{const c=cv(v,u);return money(c[0])+un(c[1])};
+const un=u=>U[u]||' per '+u;
+const eq=(r,u)=>r==null?null:u=='hr'?r:u=='day'?r/8:u=='week'?r/40:null;
+let per='';try{per=localStorage.getItem('jkw-per')||''}catch{}if(!['','hr','day'].includes(per))per='';
+const cv=(v,u)=>per&&eq(v,u)!=null?[eq(v,u)*(per=='day'?8:1),per]:[v,u],PM=()=>per=='day'?8:1,PU=()=>per=='day'?'/day':'/hr';
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+function age(l){if(!l||!l.d)return{t:'No date on list',bad:1};const d=day(l.d),n=new Date();if(d>n)return{t:'Starts '+d.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}),bad:1};const m=(n-d)/2.63e9;return m>12?{t:'Prices from '+d.toLocaleDateString('en-AU',{month:'short',year:'numeric'}),bad:1}:{t:'',bad:0}}
+const manOff=s=>lo[s.co]??!!s.off,iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addM=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth()+n,1),l=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d.getDate(),l));return x};
+const cut=()=>iso(addM(new Date(),-6)),lastC=(s,l)=>[s.conf||'',l&&l.d||''].sort().pop(),fresh=(s,l)=>s.tag=='jkw'||lastC(s,l)>=cut();
+const best=s=>[s.conf||'',...(s.lists||[]).map(l=>l.d||'')].sort().pop(),stale=s=>best(s)<cut(),due=s=>s.tag!='jkw'&&stale(s),chk=s=>s.tag=='jkw'&&stale(s),isOff=s=>manOff(s)||due(s);
+const vis=m=>!isOff(m.s)&&fresh(m.s,(m.s.lists||[])[m.r.s||0]),dstr=d=>d.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
+const norm=s=>' '+String(s).toLowerCase().replace(/,(?=\d{3})/g,'').replace(/[^a-z0-9.]+/g,' ')+' ';
+function build(){S={};R=[];
+ for(const[id,d]of Object.entries(docs))if(d.name)S[d.co]={...d,doc:id};
+ for(const[id,d]of Object.entries(docs))for(const r of d.rows||[]){const s=S[d.co];if(!s)continue;
+  const main=norm(r.n+' '+CN[r.c]+' '+CS[r.c]+' '+s.name);
+  R.push({r,s,doc:id,main,lab:norm(CN[r.c]),nam:norm(r.n),hay:main+norm([H[r.h]||'',r.x||'',r.g||'',...(r.a||[]).map(a=>a[0]+' '+(AS[a[0]]||''))].join(' ')),e:eq(r.r,r.u),age:age((s.lists||[])[r.s||0])})}
+ opts();draw();sups();cdraw()}
+function parse(q){let z=null,l=null;q=' '+q.toLowerCase().replace(/,(?=\d{3})/g,'')+' ';
+ q=q.replace(/(\d+(?:\.\d+)?)\s*(?:(?:-|to)\s*(\d+(?:\.\d+)?)\s*)?(?:t|tonne|tonnes|ton|tons|tonner)(?=[^a-z])/,(m,a,b)=>{z=[+a,+(b||a),!b];return' '});
+ q=q.replace(/(\d+(?:\.\d+)?)\s*(kl|k|l|lt|litres?|liters?)(?=[^a-z])/,(m,a,b)=>{l=+a*(b[0]=='k'?1000:1);return' '});
+ q=q.replace(/rock breaker/g,'rockbreaker').replace(/water ?carts?/g,'water truck');
+ return{z,l,t:q.replace(/[^a-z0-9.]+/g,' ').split(' ').filter(x=>x&&!['and','with','a','an','the','for','of','hire','in'].includes(x)).map(x=>x.length>3?x.replace(/s$/,''):x)}}
+function find(f,skip){const p=parse(f.q),out=[];
+ for(const m of R){const r=m.r;if(!vis(m))continue;
+  if(!skip&&f.cat&&r.c!=f.cat)continue;if(f.hire&&r.h!=f.hire)continue;if(f.sup&&m.s.co!=f.sup)continue;
+  if(f.own&&(f.own=='j')!=(m.s.tag=='jkw'))continue;
+  let a=null;if(f.att){a=(r.a||[]).find(x=>x[0]==f.att);if(!a)continue}
+  if(f.size){const L=f.size[0]=='L',[lo,hi]=f.size.slice(1).split('-').map(Number),v=L?r.l:r.t;if(!v||v[1]<lo||v[0]>hi)continue}
+  if(p.z){const k=p.z[2]?Math.max(.4,p.z[0]*.1):0;if(r.t){if(r.t[1]<p.z[0]-k||r.t[0]>p.z[1]+k)continue}else if(!new RegExp('(^|[^0-9.])'+p.z[0]+' ?t\\b','i').test(r.n))continue}
+  if(p.l){if(!r.l||r.l[1]<p.l*.85||r.l[0]>p.l*1.15)continue}
+  let k=0,ok=true;for(const t of p.t){if(m.main.includes(' '+t))continue;if(m.hay.includes(' '+t))k=3;else{ok=false;break}}if(!ok)continue;
+  if(!k&&p.t.length)k=(p.t.some(t=>m.lab.includes(' '+t))?0:1)+(p.t.every(t=>m.nam.includes(' '+t))?0:1);
+  const ae=a?eq(a[1],a[2]||'hr'):0;
+  out.push({m,a,k,e:m.e==null||ae==null&&a?null:m.e+(ae||0),poa:m.r.r==null})}
+ const big=1e9,z=o=>o.m.r.t?o.m.r.t[0]:o.m.r.l?o.m.r.l[0]/1000:null,pr=(x,y)=>(x.e??big)-(y.e??big),bm=(x,y)=>x.k-y.k||CO[x.m.r.c]-CO[y.m.r.c]||pr(x,y);
+ const so={'':bm,lo:pr,hi:(x,y)=>(y.e??-1)-(x.e??-1),sm:(x,y)=>(z(x)??big)-(z(y)??big)||pr(x,y),bg:(x,y)=>(z(y)??-1)-(z(x)??-1)||pr(x,y)}[f.sort];
+ return out.sort(so)}
+const sz=r=>r.t?(r.t[0]==r.t[1]?r.t[0]:r.t[0]?r.t[0]+'-'+r.t[1]:'Up to '+r.t[1])+' t':r.l?(r.l[0]==r.l[1]?'':r.l[0]?r.l[0].toLocaleString()+'-':'Up to ')+r.l[1].toLocaleString()+' L':'';
+function price(o){const r=o.m.r,a=o.a,[v,u]=cv(r.r,r.u),con=r.r!=null&&u!=r.u;let t='<b>'+(r.r2?money(v)+'-'+money(cv(r.r2,r.u)[0]):(r.p&&r.r!=null?'From ':'')+money(v))+'</b>'+(r.r==null?'':E(un(u))),s=[];
+ if(a&&r.r!=null){const[av,au]=cv(a[1],a[2]||'hr');if(a[1]&&au==u){t='<b>'+(r.p?'From ':'')+money(v+av)+'</b>'+E(un(u));s.push(money(v)+' + '+money(av)+' '+a[0].toLowerCase())}else s.push(a[1]==null?a[0]+' POA':a[1]?'+ '+money(av)+un(au)+' '+a[0].toLowerCase():a[0]+' included')}
+ if(con)s.push('Listed at '+money(r.r)+(r.r2?'-'+money(r.r2):'')+un(r.u));if(r.wk)s.push(money(r.wk)+'/week');if(!per&&r.u=='day'&&o.e!=null&&!r.wk&&r.c!='lab')s.push('about '+money(Math.round(o.e))+'/hr');
+ return t+s.map(x=>'<span>'+E(x)+'</span>').join('')}
+function row(o){const{m}=o,{r,s}=m,op=openId==r.id;
+ return`<li class="${op?'open':''}" data-id="${E(r.id)}"><button class="row" aria-expanded="${op}"><span><span class="nm">${E(r.n)}</span><span class="by">${E(s.name)}<span class="mob">${E([sz(r),H[r.h]].filter(Boolean).map(x=>', '+x).join(''))}</span>${s.tag=='jkw'?'<span class="tag own">JKW</span>':''}${chk(s)?'<span class="tag old">Rates need checking</span>':''}${m.age.bad&&s.tag!='jkw'?`<span class="tag old">${E(m.age.t)}</span>`:''}</span></span><span class="sz">${E(sz(r))}</span><span class="hr">${E(H[r.h]||'')}</span><span class="pr">${price(o)}</span><span class="chev"></span></button>${op?det(o):''}</li>`}
+const tel=p=>p?`<a href="tel:${E(p.replace(/\D/g,''))}">${E(p)}</a>`:'';const mail=e=>e?`<a href="mailto:${E(e)}">${E(e)}</a>`:'';
+function det(o){const{r,s}=o.m,l=(s.lists||[])[r.s||0];
+ const kv=a=>'<dl class="kv">'+a.map(([k,v,h])=>`<dt class="${h?'hit':''}">${E(k)}</dt><dd class="${h?'hit':''}">${E(v)}</dd>`).join('')+'</dl>';
+ return`<div class="det"><section><h3>Booking</h3><p>${[E(s.who),tel(s.phone),mail(s.email)].filter(Boolean).join('<br>')||'No contact details on their price list'}</p>${kv([['Minimum hire',r.mn],['Float or travel',r.mb],...(r.ah||[]).map(a=>[a[0],mu(a[1],r.u)])].filter(x=>x[1]))}${r.x?`<p style="margin-top:8px">${E(r.x)}</p>`:''}<p style="margin-top:8px;font-size:14px">${E(l?l.n:'')}</p></section>
+ <section>${r.a?`<h3>Attachments and extras</h3>`+kv(r.a.map(a=>[a[0],a[1]===0?'Included':a[1]==null?'POA':'+'+mu(a[1],a[2]||'hr')+(a[3]?', '+money(a[3])+'/week':''),o.a&&a[0]==o.a[0]])):'<h3>Attachments</h3><p>None listed for this one.</p>'}</section>
+ <section><h3>${E(s.name)} terms</h3><ul>${(s.terms||[]).map(t=>`<li>${E(t)}</li>`).join('')||'<li>None listed</li>'}</ul></section>
+ <div class="acts"><button class="btn alt" data-sup="${E(s.co)}">See all from ${E(s.name)}</button>${edit?'<button class="btn alt" data-edit>Edit</button>':''}</div></div>`}
+function opts(){const n={};for(const m of R)if(vis(m))n[m.s.co]=(n[m.s.co]||0)+1;
+ $('sup').innerHTML='<option value="">All suppliers</option>'+Object.values(S).filter(s=>!isOff(s)).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="${E(s.co)}">${E(s.name)} (${n[s.co]||0})</option>`).join('');
+ const a={};for(const m of R)if(vis(m))for(const x of m.r.a||[])a[x[0]]=(a[x[0]]||0)+1;
+ $('att').innerHTML='<option value="">Any</option>'+Object.keys(a).sort().map(x=>`<option>${E(x)}</option>`).join('')}
+function sizes(){const liq=['water','vac'].includes(F.cat);const l=liq?LS:TS,k=liq?'L':'T';if(F.size&&F.size[0]!=k)F.size='';$('size').innerHTML='<option value="">Any size</option>'+l.map(x=>`<option value="${k+x[0]}">${x[1]}</option>`).join('')}
+function draw(){sizes();for(const k of['size','hire','att','sup','own','sort']){$(k).value=F[k];if($(k).value!=F[k]){F[k]='';$(k).value=''}$(k).classList.toggle('on',!!F[k])}
+ if($('q').value!=F.q)$('q').value=F.q;
+ const all=find({...F,size:F.cat?'':F.size},true),n={};all.forEach(o=>n[o.m.r.c]=(n[o.m.r.c]||0)+1);
+ const sc=$('cats').scrollLeft;$('cats').innerHTML=`<button data-c="" aria-pressed="${!F.cat}">All<small>${all.length.toLocaleString()}</small></button>`+C.filter(c=>n[c[0]]||F.cat==c[0]).map(c=>`<button data-c="${c[0]}" aria-pressed="${F.cat==c[0]}">${c[1]}<small>${(n[c[0]]||0).toLocaleString()}</small></button>`).join('');$('cats').scrollLeft=sc;
+ cur=find(F);const any=Object.keys(F0).some(k=>F[k]);$('clr').hidden=!any;
+ if(!R.length&&!live)return;
+ $('cnt').textContent=cur.length.toLocaleString()+(cur.length==1?' result':' results');
+ const p=parse(F.q),w=[];if(p.z)w.push(p.z[2]?`Sizes close to ${p.z[0]} t`:`Sizes ${p.z[0]} to ${p.z[1]} t`);if(p.l)w.push(`Tanks close to ${p.l.toLocaleString()} L`);if(F.att)w.push(`Price includes ${F.att=='GPS'||F.att=='UTS'?F.att:F.att.toLowerCase()} where units match`);
+ const nd=Object.values(S).filter(due).length,no=Object.values(S).filter(isOff).length-nd;if(nd)w.push(`${nd} ${nd==1?'supplier':'suppliers'} hidden until rates are confirmed`);if(no)w.push(`${no} switched off`);
+ $('why').textContent=w.join('. ');
+ $('list').innerHTML=cur.length?cur.slice(0,shown).map(row).join(''):`<li class="msg"><h2>${R.length?'Nothing matches that':'No machines yet'}</h2><p>${R.length?'Try a wider size, or clear a filter. Machines with no size on their price list drop out when you search by size, and suppliers with unconfirmed rates are hidden.':'Add a supplier, then add its machines.'}</p></li>`;
+ $('more').hidden=cur.length<=shown}
+let spY=null,spC='',spQ='',spO=null,spI='';
+function spRows(){const q=norm(spQ).trim().split(' ').filter(Boolean);return R.filter(m=>m.s.co==spC&&q.every(t=>m.hay.includes(' '+t))).map(m=>({m,a:null,e:m.e}))}
+function spRow(o){const k=openId;openId=spI;const h=row(o);openId=k;return h.replace(/<button class="btn alt" data-sup=[^]*?<\/button>/,'')}
+function spList(){const all=spRows(),by={};all.forEach(o=>(by[o.m.r.c]=by[o.m.r.c]||[]).push(o));const few=all.length<=60;
+ $('spl').innerHTML=C.filter(c=>by[c[0]]).map(c=>{const x=by[c[0]].sort((a,b)=>((a.m.r.t||a.m.r.l||[1e9])[0]-(b.m.r.t||b.m.r.l||[1e9])[0])||(a.e??1e9)-(b.e??1e9)),op=spO?spO.has(c[0]):few;return`<details class="ty" data-c="${c[0]}" ${op?'open':''}><summary>${c[1]}<small>${x.length.toLocaleString()}</small></summary><ul class="eq">${op?x.map(spRow).join(''):''}</ul></details>`}).join('')||'<p>Nothing on their list matches that.</p>';
+ for(const d of $('spl').querySelectorAll('details.ty'))d.ontoggle=()=>{const u=d.querySelector('ul');if(d.open&&!u.children.length)u.innerHTML=by[d.dataset.c].map(spRow).join('');spO=new Set([...$('spl').querySelectorAll('details.ty[open]')].map(z=>z.dataset.c))}}
+function spDraw(){const s=S[spC],on=!!(spC&&s);$('sp').hidden=!on;$('sl').hidden=on;document.querySelector('.sbar').hidden=on;if(!on)return;const N=R.filter(m=>m.s.co==spC).length,d=due(s),off=isOff(s),hid=!off&&R.some(m=>m.s.co==spC&&!vis(m));
+ $('sp').innerHTML=`<button class="btn alt" id="spb">All suppliers</button><div class="sh"><h2>${E(s.name)}</h2><p>${[E(s.who),tel(s.phone),mail(s.email)].filter(Boolean).join('<br>')||'No contact details on their price list'}</p>${(s.lists||[]).map(l=>`<p>${E(l.n)}</p>`).join('')}${off?`<p class="bad">${d?'Rates need confirming, so these are hidden from search and the comparison.':'Switched off, so these are hidden from search and the comparison.'}</p>`:hid?'<p class="bad">Some of these are hidden from search until their rates are confirmed.</p>':chk(s)?'<p class="bad">These rates need checking.</p>':''}</div><p style="margin:0 0 12px"><b style="font-size:22px">${N.toLocaleString()} ${N==1?'item':'items'}</b></p>${N>12?`<input id="spq" type="search" autocomplete="off" aria-label="Search this supplier" placeholder="Search their gear" value="${E(spQ)}" style="margin-bottom:14px">`:''}<div id="spl"></div>`;
+ $('spb').onclick=()=>location.hash='#suppliers';if($('spq'))$('spq').oninput=e=>{spQ=e.target.value;spO=null;spList()};spList()}
+$('sp').onclick=e=>{const li=e.target.closest('li[data-id]');if(!li)return;const o=spRows().find(x=>x.m.r.id==li.dataset.id);if(!o)return;if(e.target.closest('[data-edit]'))return formM(o.m);if(!e.target.closest('.row'))return;
+ const was=spI;spI=was==o.m.r.id?'':o.m.r.id;for(const l of [...$('sp').querySelectorAll('li[data-id]')])if(l.dataset.id==was||l.dataset.id==li.dataset.id){const y=spRows().find(x=>x.m.r.id==l.dataset.id);if(y)l.outerHTML=spRow(y)}};
+function card(s,n){const d=due(s),off=isOff(s),b=best(s),soon=!d&&!chk(s)&&iso(addM(new Date(),1))>=iso(addM(day(b),6)),part=!d&&(s.lists||[]).some(l=>!fresh(s,l));
+ const st=chk(s)?`<p class="cs bad">Needs checking. ${s.conf==b?'Confirmation has run out':'Price list dated '+E(dstr(day(b)))+', not confirmed since'}. Stays on.</p>`:d?`<p class="cs bad">${!b?'Rates never confirmed':s.conf==b?'Confirmation has run out':'Price list dated '+E(dstr(day(b)))+', not confirmed since'}</p>`:`<p class="cs ${soon?'soon':'good'}">${s.conf==b?'Rates confirmed':b>iso(new Date())?'New rates from '+E(dstr(day(b))):'Price list dated '+E(dstr(day(b)))}. Confirm ${s.conf==b?'again ':''}by ${E(dstr(addM(day(b),6)))}</p>`;
+ const lg=s.confLog||[],wh=x=>x.by?`by ${E(x.by)} with ${E(x.with)}`:'with no names recorded',cw=s.conf?`<p>Confirmed ${E(dstr(day(s.conf)))} ${wh({by:s.confBy,with:s.confWith})}</p>`:'',hi=lg.length>1?`<details><summary>Past confirmations</summary><ul>${lg.slice(1).map(x=>`<li>${E(dstr(day(x.d)))} ${wh(x)}</li>`).join('')}</ul></details>`:'';
+ return`<li data-t="${E(s.co)}" class="s ${off?'offs':''}"><div class="hd"><h2><button class="tn" data-sp="${E(s.co)}">${E(s.name)}</button></h2><button class="sw" role="switch" aria-checked="${!off}" aria-label="Show ${E(s.name)}" data-sw="${E(s.co)}"><i></i>${off?'Off':'On'}</button></div>${st}${cw}<p>${[E(s.who),tel(s.phone),mail(s.email)].filter(Boolean).join('<br>')||'No contact details on their price list'}</p>${(s.lists||[]).map(l=>{const g=age(l),h=!d&&!fresh(s,l);return`<p>${E(l.n)}${h?' <span class="bad">Hidden until confirmed</span>':g.bad?` <span class="bad">${E(g.t)}</span>`:''}</p>`}).join('')}<details><summary>Hire terms</summary><ul>${(s.terms||[]).map(t=>`<li>${E(t)}</li>`).join('')||'<li>None listed</li>'}</ul></details>${hi}<div class="acts">${canC?`<button class="btn ${d||soon||part||chk(s)?'yel':'alt'}" data-cf="${E(s.co)}">Confirm rates</button>`:''}<button class="btn alt" data-sp="${E(s.co)}">See ${(n[s.co]||0).toLocaleString()} items</button>${edit?`<button class="btn alt" data-es="${E(s.co)}">Edit</button>`:''}</div></li>`}
+function sups(){spDraw();const n={};R.forEach(m=>n[m.s.co]=(n[m.s.co]||0)+1);const a=Object.values(S).sort((x,y)=>x.name.localeCompare(y.name)),need=a.filter(due),ck=a.filter(s=>chk(s)&&!isOff(s)),on=a.filter(s=>!isOff(s)),man=a.filter(s=>manOff(s)&&!due(s));
+ $('scnt').textContent=`${on.length} of ${a.length} suppliers on`;$('allon').hidden=!man.length;
+ const g=(t,p,x)=>x.length?`<li class="gh"><h2>${t} (${x.length})</h2><p>${p}</p></li>`+x.map(s=>card(s,n)).join(''):'';
+ $('sl').innerHTML=g('JKW rates to check','These stay on, but nobody has confirmed them in the last 6 months. Check them with the office, then tap Confirm rates.',ck)+g('Rates need confirming','Off until you check the rates with them. Tap Confirm rates once they say the prices still stand, or update their rates.',need)+g('On','Rates confirmed, or price list issued, in the last 6 months.',on.filter(s=>!chk(s)))+g('Switched off by you','Hidden until you switch them back on.',man)}
+// ---- JKW v subbie
+const mid=r=>r.t?(r.t[0]+r.t[1])/2:null,lm=r=>r.l?(r.l[0]+r.l[1])/2:null,ex=(a,b)=>r=>r.c=='exc'&&r.t&&mid(r)>=a&&mid(r)<b&&!/wheeled|long reach|restrictor|A914|A918/i.test(r.n),nm=(c,x)=>r=>r.c==c&&x.test(r.n);
+const K=[['8 t excavator',ex(7,10)],['13 to 16 t excavator',ex(12,17)],['20 to 26 t excavator',ex(19.5,26.5)],['27 to 33 t excavator',ex(26.6,33.6)],['34 to 40 t excavator',ex(33.7,41)],['45 to 56 t excavator',ex(44,60)],['Wheeled excavator, 14 to 18 t',nm('exc',/A914|A918/),r=>r.c=='exc'&&/wheeled/i.test(r.n)&&mid(r)<19],
+['40 to 45 t dump truck',r=>r.c=='dump'&&r.t&&mid(r)>=38&&mid(r)<=46],['D6 dozer',nm('dozer',/\bD6/)],['D9 dozer',nm('dozer',/\bD9/)],['815 compactor',nm('comp',/815/)],['825 compactor',nm('comp',/825/)],
+['Grader, 140M to 14M class',nm('grader',/14M|140M|150M/),r=>r.c=='grader'&&!/10 ft|12 ft|12[GHM]\b/.test(r.n)],['Medium posi track',nm('posi',/259D/),r=>r.c=='posi'&&/medium|T590|TL10V2|4\.5 t|^posi track$|SVL75|loader, tracked large/i.test(r.n)&&!/truck|wheeled/i.test(r.n)],['Backhoe',nm('loader',/432F/),nm('loader',/backhoe/i)],['Wheel loader, 980 class',nm('loader',/980M/),nm('loader',/HL780/)],
+['Water truck, 6,000 to 9,000 L',nm('water',/FVR900|1830C/),r=>r.c=='water'&&lm(r)>=6000&&lm(r)<=9000],['Water truck, 10,000 to 15,000 L',nm('water',/2350|T359|Mack|FVZ/),r=>r.c=='water'&&lm(r)>=10000&&lm(r)<=15000],['Water moxy',nm('water',/740A/),nm('water',/moxy/i)],
+['Smooth drum roller, 11 to 14 t',nm('roller',/CS54|CS573|CS533|CS64|CS12/),r=>r.c=='roller'&&/smooth/i.test(r.n)&&!/double/i.test(r.n)&&mid(r)>=11&&mid(r)<=14],['Padfoot roller, 11 to 14 t',nm('roller',/CA35PD|CA362PD/),r=>r.c=='roller'&&/padfoot/i.test(r.n)&&mid(r)>=11&&mid(r)<=14],['Small double drum roller, 1 to 3 t',nm('roller',/CB14|CC1200|CB22/),r=>r.c=='roller'&&/double/i.test(r.n)&&mid(r)<=3],['Large multi tyre roller',nm('roller',/PS300/),r=>r.c=='roller'&&/multi/i.test(r.n)&&r.t&&r.t[1]>=20]];
+let X={h:'W',v:'mid',n:40},cOpen='';
+const own=x=>/supplies fuel|fuelled by us|supply fuel/i.test(x||''),inc=x=>/includes fuel/i.test(x||'');
+function comp(){const dry=X.h!='W',want=dry?'D':'W',fl=R.filter(m=>m.s.co=='jkw-fleet'&&m.r.h==want),used=new Set,rows=[];
+ for(const[label,jt,st]of K){const J=fl.filter(m=>jt(m.r)).map(m=>{const x=m.r.x||'',nf=x.match(/\$([\d.]+) without fuel/),q=x.match(/^(\d+) machines/);return{m,q:q?+q[1]:1,v:eq(dry&&nf?+nf[1]:m.r.r,m.r.u),id:(x.match(/[A-Z]{2}-\d+(?:, [A-Z]{2}-\d+)*/)||[''])[0]}}).filter(j=>j.v!=null);
+  if(!J.length)continue;const by={};
+  for(const m of R){const r=m.r;if(m.s.tag=='jkw'||!vis(m)||r.h!=want||r.r==null||!(st||jt)(r))continue;const v=X.h=='K'?(r.wk?r.wk/40:eq(r.r,r.u)):eq(r.r,r.u);if(v==null)continue;if(!by[m.s.co]||v<by[m.s.co].v)by[m.s.co]={m,v}}
+  const B=Object.values(by).sort((a,b)=>a.v-b.v);if(!B.length)continue;J.forEach(j=>used.add(j.m.r.id));
+  const n=J.reduce((a,j)=>a+j.q,0),jk=J.reduce((a,j)=>a+j.v*j.q,0)/n,h=B.length>>1,md=B.length%2?B[h].v:(B[h-1].v+B[h].v)/2;rows.push({label,J,B,n,jk,lo:B[0].v,mid:md,hi:B[B.length-1].v})}
+ return{rows,rest:fl.filter(m=>!used.has(m.r.id))}}
+const d2=n=>{n*=PM();return'$'+(Math.abs(n)<100&&X.h!='W'?n.toFixed(2).replace(/\.00$/,''):Math.round(n).toLocaleString('en-AU'))};
+function dif(sub,jk){const d=sub-jk;return Math.abs(d)<.5?['','Same rate',0]:d>0?['win','JKW '+d2(d)+' less',d]:['lose','JKW '+d2(-d)+' more',d]}
+function cdraw(){if(!R.length)return;const fs=S['jkw-fleet'],cw=fs&&chk(fs);$('cwarn').hidden=!cw;if(cw)$('cwarn').innerHTML=`Check our own rates before relying on this. The JKW fleet rates are ${fs.conf==best(fs)?'past their 6 month confirmation':'dated '+E(dstr(day(best(fs))))+' and not confirmed since'}. <a href="#suppliers">Go to Suppliers</a>`;const{rows,rest}=comp(),qty=Math.max(1,+X.n||1),hrs=qty*PM(),ref=X.v=='mid'?'the typical subbie':'the cheapest subbie',w=rows.filter(o=>dif(o[X.v],o.jk)[2]>0).length,sm=rows.filter(o=>dif(o[X.v],o.jk)[2]==0).length;
+ $('chd').textContent=rows.length?`Our own gear is cheaper than ${ref} in ${w} of ${rows.length} classes`:'Nothing to compare yet';
+ $('csub').textContent=(sm?`${sm} ${sm==1?'is':'are'} the same rate. `:'')+(X.h=='W'?'Wet hire, so both sides include the operator and fuel unless marked.':'Dry hire, so both sides are the machine only, without operator or fuel unless marked. '+(X.h=='K'?'Week rates are divided by 40 hours, and suppliers with no week rate use their day rate.':'Day rates are divided by 8 hours.'));
+ $('cl').innerHTML=rows.map(o=>{const a=Math.min(o.lo,o.jk),b=Math.max(o.hi,o.jk),pc=v=>b>a?4+92*(v-a)/(b-a):50,D=dif(o[X.v],o.jk),op=cOpen==o.label;
+  return`<div data-k="${E(o.label)}" class="${op?'copen':''}"><button class="cr" aria-expanded="${op}"><span class="cl"><span class="nm">${E(o.label)}</span><span class="by">${o.n} of ours, ${o.B.length} ${o.B.length==1?'supplier':'suppliers'}</span></span><span class="n"><small>JKW</small>${d2(o.jk)}</span><span class="n"><small>Cheapest</small>${d2(o.lo)}</span><span class="n"><small>Typical</small>${d2(o.mid)}</span><span class="st" aria-hidden="true"><i style="left:${pc(o.lo)}%;width:${pc(o.hi)-pc(o.lo)}%"></i><u style="left:${pc(o[X.v])}%"></u><b style="left:${pc(o.jk)}%"></b></span><span class="df ${D[0]}"><b>${D[1]}${D[2]?PU():''}</b><span>${D[2]?`$${Math.round(Math.abs(D[2])*hrs).toLocaleString('en-AU')} over ${qty.toLocaleString('en-AU')} ${per=='day'?(qty==1?'day':'days'):'hrs'}`:''}</span></span><span class="chev"></span></button>${op?cdet(o):''}</div>`}).join('');
+ $('cx').innerHTML=rest.length?`<h3>Our machines with no subbie to compare</h3><ul>${rest.map(m=>`<li>${E(m.r.n)}, ${E(mu(m.r.r,m.r.u))}${X.h=='W'?'':' with fuel'}</li>`).join('')}</ul>`:''}
+function cdet(o){return`<div class="cd"><section><h3>JKW machines</h3><table class="ct">${o.J.map(j=>`<tr><td>${E(j.m.r.n)}<small>${E(j.id)}</small></td><td>${d2(j.v)}${PU()}</td></tr>`).join('')}</table>${o.J.length>1?`<p>Average across ${o.n} machines: ${d2(o.jk)}${PU()}</p>`:''}</section><section><h3>Subbies, cheapest first</h3><table class="ct">${o.B.map(({m,v})=>{const D=dif(v,o.jk),f=[own(m.r.x)?'fuel extra':'',inc(m.r.x)?'fuel included':'',m.r.p?'from price':'',m.age.bad?m.age.t.toLowerCase().replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/g,c=>c[0].toUpperCase()+c.slice(1)):''].filter(Boolean).join(', ');return`<tr><td>${E(m.s.name)}<small>${E(m.r.n)}${f?'. '+E(f[0].toUpperCase()+f.slice(1)):''}</small></td><td>${d2(v)}${PU()}<small class="${D[0]}">${D[1]}</small></td></tr>`}).join('')}</table></section></div>`}
+$('cl').onclick=e=>{const b=e.target.closest('button.cr');if(!b)return;const k=b.parentNode.dataset.k;cOpen=cOpen==k?'':k;cdraw();[...$('cl').children].find(x=>x.dataset.k==k)?.firstChild.focus()};
+for(const[i,k]of[['c-h','h'],['c-v','v'],['c-n','n']])$(i).oninput=e=>{X[k]=e.target.value;cdraw()};
+function perUI(){$('per').value=per;$('per').classList.toggle('on',!!per);$('c-p').value=per||'hr';$('c-n').value=X.n;$('c-nl').textContent=per=='day'?'Days of work':'Hours of work'}
+function setPer(v){const was=per=='day',now=v=='day';per=v;if(was!=now)X.n=now?Math.max(1,Math.round((+X.n||8)/8)):(+X.n||1)*8;try{localStorage.setItem('jkw-per',v)}catch{}perUI();draw();cdraw()}
+$('per').onchange=$('c-p').onchange=e=>setPer(e.target.value);if(per=='day')X.n=5;perUI();
+function set(o){F={...F,...o};shown=60;openId='';draw()}
+function view(){const h=location.hash,sc=h.startsWith('#supplier-')?h.slice(10):'',s=h=='#suppliers'||!!sc,c=h=='#compare';if(sc!=spC){spC=sc;spQ='';spO=null;spI='';spDraw();if(sc)scrollTo(0,0);else if(s&&spY!=null)scrollTo(0,spY)}$('vm').hidden=s||c;$('vs').hidden=!s;$('vc').hidden=!c;$('nm').toggleAttribute('aria-current',!s&&!c);$('ns').toggleAttribute('aria-current',s);$('nc').toggleAttribute('aria-current',c)}
+let tm;$('q').oninput=e=>{clearTimeout(tm);const v=e.target.value;tm=setTimeout(()=>{if(/^#(suppliers|compare)$|^#supplier-/.test(location.hash))location.hash='#machines';set({q:v})},120)};
+for(const k of['size','hire','att','sup','own','sort'])$(k).onchange=e=>set({[k]:e.target.value});
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b)set({cat:b.dataset.c})};
+$('clr').onclick=()=>set({...F0});$('more').onclick=()=>{shown+=100;draw()};
+$('list').onclick=e=>{const li=e.target.closest('li[data-id]');if(!li)return;if(e.target.closest('[data-sup]'))return goSup(e.target.closest('[data-sup]').dataset.sup);if(e.target.closest('[data-edit]'))return formM(cur.find(o=>o.m.r.id==li.dataset.id).m);
+ if(e.target.closest('.row')){const id=li.dataset.id,was=openId;openId=was==id?'':id;for(const l of[...$('list').children]){if(l.dataset.id==id||l.dataset.id==was){const o=cur.find(x=>x.m.r.id==l.dataset.id);l.outerHTML=row(o)}}$('list').querySelector(`[data-id="${CSS.escape(id)}"] .row`).focus()}};
+function goSup(c){location.hash='#machines';set({...F0,sup:c});scrollTo(0,0)}
+async function sw(cos,off){const old={...lo};cos.forEach(c=>lo[c]=off);const re=()=>{opts();draw();sups();cdraw()};re();
+ const m='Rates need confirming every 6 months. Suppliers past that switch off by themselves.';$('smsg').textContent=m;if(!edit){$('smsg').textContent='Changed for this visit only. An admin can switch it off for everyone.';return}
+ try{await api('setOff',{cos,off});cos.forEach(c=>{docs[S[c].doc]={...docs[S[c].doc],off};S[c].off=off;delete lo[c]})}catch(e){lo=old;re();$('smsg').textContent=e.msg||"That didn't save. Try again in a moment."}}
+$('allon').onclick=()=>sw(Object.values(S).filter(manOff).map(s=>s.co),false);
+function formC(s){mode={k:'c',s};show('Confirm '+s.name+' rates',`<p class="f" style="margin:0">${s.tag=='jkw'?'Only confirm once someone at JKW has checked these are still our current rates.':`Only confirm once ${E(s.name)} has told you their prices still stand.`}${s.phone?' Phone '+tel(s.phone)+'.':''}</p><p class="f" style="margin:0">Confirmed by <b>${E(meN)}</b></p>`+inp('k-wi','Who you confirmed with at '+(s.tag=='jkw'?'JKW':E(s.name)),'','f')+inp('k-d','Date confirmed',iso(new Date()),'f','date'));$('sav').textContent='Confirm rates';$('k-wi').focus()}
+async function saveC(bad){const s=mode.s,wi=$('k-wi').value.trim(),d=$('k-d').value,t=iso(new Date());
+ if(!wi)bad('Put in who you confirmed with.');if(!d)bad('Put in the date.');if(d>t)bad("The date can't be in the future.");if(d<cut())bad('That is more than 6 months ago, so the rates need confirming again.');
+ merge(await api('confirm',{co:s.co,with:wi,date:d}));delete lo[s.co];build();$('smsg').textContent=s.name+(s.tag=='jkw'?' confirmed.':' confirmed and switched on.')}
+$('sl').onclick=e=>{const go=e.target.closest('[data-sp]');if(go||(e.target.closest('li.s')&&!e.target.closest('button,a,summary,details'))){spY=scrollY;location.hash='#supplier-'+(go?go.dataset.sp:e.target.closest('li.s').dataset.t);return}
+ const f=e.target.closest('[data-cf]');if(f)return formC(S[f.dataset.cf]);
+ const t=e.target.closest('[data-sw]');if(t){const c=t.dataset.sw;if(due(S[c])){$('smsg').textContent=S[c].name+' needs its rates confirmed before it can go on.';$('sl').querySelector(`[data-cf="${CSS.escape(c)}"]`)?.focus();return}sw([c],!isOff(S[c]));$('sl').querySelector(`[data-sw="${CSS.escape(c)}"]`).focus();return}const a=e.target.closest('[data-sup]'),b=e.target.closest('[data-es]');if(a)goSup(a.dataset.sup);if(b)formS(S[b.dataset.es])};
+// ---- editing
+const inp=(id,l,v='',c='',t='text')=>`<label class="${c}">${l}<input id="${id}" type="${t}" ${t=='number'?'step="any" min="0"':''} value="${E(v)}"></label>`;
+const sel=(id,l,o,v,c='')=>`<label class="${c}">${l}<select id="${id}">${o.map(x=>`<option value="${E(x[0])}" ${x[0]==v?'selected':''}>${E(x[1])}</option>`).join('')}</select></label>`;
+const ta=(id,l,v)=>`<label class="f">${l}<textarea id="${id}" rows="4">${E(v)}</textarea></label>`;
+function show(t,h,del){$('dt').textContent=t;$('fg').innerHTML=h;$('err').textContent='';$('del').hidden=!del;$('del').textContent='Delete';$('sav').textContent='Save';$('dlg').showModal()}
+function formM(m){const r=m?m.r:{},L=!!r.l,z=r.t||r.l||[];mode={k:'m',m};
+ show(m?'Edit machine':'Add machine',inp('f-n','Machine name',r.n,'f')+sel('f-s','Supplier',Object.values(S).sort((a,b)=>a.name.localeCompare(b.name)).map(s=>[s.co,s.name]),m?m.s.co:F.sup)+sel('f-c','Type',C,r.c||F.cat||'exc')+inp('f-z1','Size from',z[0]??'','','number')+inp('f-z2','Size to',z[1]??'','','number')+sel('f-zu','Size is in',[['t','Tonnes'],['l','Litres']],L?'l':'t')+sel('f-h','Hire',[['W','Wet hire'],['D','Dry hire'],['','Not applicable'],['C','JKW charge-out']],m?r.h:'W')+inp('f-r','Rate ex GST (blank for POA)',r.r??'','','number')+sel('f-u','Rate is per',[...new Set(['hr','day','week',r.u||'hr'])].map(u=>[u,u=='hr'?'hour':u]),r.u||'hr')+inp('f-w','Week rate, if any',r.wk??'','','number')+inp('f-mn','Minimum hire',r.mn)+inp('f-mb','Float or travel',r.mb,'f')+ta('f-a','Attachments, one per line, such as Rockbreaker = 70 or GPS = 300 / day',(r.a||[]).map(a=>a[0]+' = '+(a[1]??'POA')+(a[2]&&a[2]!='hr'?' / '+a[2]:'')+(a[3]?' / '+a[3]+' week':'')).join('\n'))+ta('f-x','Notes',r.x||''),!!m);
+ if(m)$('f-s').disabled=true}
+function formS(s){mode={k:'s',s};const l=((s&&s.lists)||[])[0]||{};show(s?'Edit supplier':'Add supplier',inp('g-n','Company name',s&&s.name,'f')+inp('g-w','Contact name',s&&s.who)+inp('g-p','Phone',s&&s.phone,'','tel')+inp('g-e','Email',s&&s.email,'f','email')+inp('g-l','Price list name',l.n||'')+inp('g-d','Price list date',l.d||'','','date')+ta('g-t','Hire terms, one per line',((s&&s.terms)||[]).join('\n')),!!s&&!R.some(m=>m.s.co==s.co))}
+const num=i=>{const v=$(i).value.trim();return v===''?null:+v};
+const rid=()=>Math.random().toString(36).slice(2,9);
+async function go(fn){$('err').textContent='';if(!live){$('err').textContent='Still connecting. Try again in a moment.';return}$('sav').disabled=$('del').disabled=true;try{await fn();$('dlg').close()}catch(e){$('err').textContent=e.msg||"That didn't save. Check your connection and try again."}$('sav').disabled=$('del').disabled=false}
+$('fm').onsubmit=e=>{e.preventDefault();go(async()=>{const bad=m=>{throw{msg:m}};
+ if(mode.k=='c')await saveC(bad);
+ else if(mode.k=='m'){const n=$('f-n').value.trim(),co=$('f-s').value;if(!n)bad('Give the machine a name.');if(!S[co])bad('Add the supplier first.');
+  const o={...(mode.m?mode.m.r:{id:co+'-'+rid(),s:Math.max(0,(S[co].lists||[]).findIndex(l=>/dry/i.test(l.n)==($('f-h').value=='D')))}),n,c:$('f-c').value,h:$('f-h').value,r:num('f-r'),u:$('f-u').value};
+  for(const k of['t','l','wk','mn','mb','x','a'])delete o[k];
+  const a=num('f-z1'),b=num('f-z2');if(a!=null||b!=null){const v=[a??b,b??a];if(v[0]>v[1])bad('Size from is bigger than size to.');o[$('f-zu').value]=v}
+  if(num('f-w'))o.wk=num('f-w');for(const k of['mn','mb','x'])if($('f-'+k).value.trim())o[k]=$('f-'+k).value.trim();
+  const at=$('f-a').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const[k,v='']=x.split('=').map(y=>y.trim()),p=v.replace(/[$,+]/g,'').split('/').map(y=>y.trim());const q=/^poa$/i.test(p[0])||p[0]===''?null:+p[0];if(Number.isNaN(q))bad('Check this attachment line: '+x);const out=[k,q];if(p[1])out.push(p[1]);if(p[2])out.push(parseFloat(p[2]));return out});if(at.length)o.a=at;
+  const q=await api('saveMachine',{co,row:o,isNew:!mode.m}),d=docs[co];d.rows=mode.m?d.rows.map(r=>r.id==o.id?q.row:r):[...d.rows,q.row];build()}
+ else{const n=$('g-n').value.trim();if(!n)bad('Give the supplier a name.');const s=mode.s,ls=[...((s&&s.lists)||[])];if($('g-l').value.trim()||$('g-d').value)ls[0]={n:$('g-l').value.trim()||'Price list',d:$('g-d').value};
+  const o={name:n,who:$('g-w').value.trim(),phone:$('g-p').value.trim(),email:$('g-e').value.trim(),lists:ls,terms:$('g-t').value.split('\n').map(x=>x.trim()).filter(Boolean)};
+  merge(await api('saveSupplier',{co:s?s.co:'',sup:o}));build()}})};
+$('del').onclick=()=>{if($('del').textContent=='Delete'){$('del').textContent='Tap again to delete';return}go(async()=>{if(mode.k=='m'){const c=mode.m.s.co;await api('deleteMachine',{co:c,id:mode.m.r.id});docs[c].rows=docs[c].rows.filter(r=>r.id!=mode.m.r.id)}else{await api('deleteSupplier',{co:mode.s.co});delete docs[mode.s.co]}build()})};
+$('can').onclick=()=>$('dlg').close();$('add').onclick=()=>formM();$('adds').onclick=()=>formS();
+let dd=iso(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(new Date())!=dd&&R.length){dd=iso(new Date());build()}});
+addEventListener('hashchange',view);view();
+// ---- JKW login and data (Google Apps Script)
+const TK='jkw-ms-token';let tok='',last=0,temp=false;try{tok=localStorage.getItem(TK)||''}catch{}
+function setTok(t){tok=t;try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch{}}
+function merge(q){docs[q.co]={...docs[q.co],...q.doc,rows:q.doc.rows||(docs[q.co]&&docs[q.co].rows)||[]}}
+async function api(action,body={}){let q;try{const res=await fetch(API_URL,{method:'POST',body:JSON.stringify({action,token:tok,...body})});q=await res.json()}catch{throw{msg:"Can't reach the JKW server. Check your connection and try again."}}
+ if(!q.ok){if(q.error=='SIGNED_OUT'){gate('Your sign-in has ended. Sign in again.');throw{msg:'Your sign-in has ended.',out:1}}if(q.error=='CHANGE_PASSWORD'){gate('',true);throw{msg:'Pick a new password first.',out:1}}throw{msg:q.error}}return q}
+function gate(msg,change){temp=!!change;if(!change)setTok('');docs={};S={};R=[];live=false;$('list').innerHTML=$('sl').innerHTML=$('cl').innerHTML=$('cx').innerHTML='';if($('dlg').open)$('dlg').close();
+ $('usr').hidden=true;$('gate').hidden=$('gf').hidden=false;$('gl').hidden=temp;$('gn').hidden=!temp;$('gh').hidden=temp;$('gt').textContent=temp?'Pick a new password':'Machine search';$('gb').textContent=temp?'Save password':'Sign in';$('gerr').textContent=msg||'';$(temp?'gp1':'gu').focus()}
+function role(me){meN=me.name;edit=me.role=='admin';canC=edit||me.role=='confirm';$('unm').textContent=me.name;$('usr').hidden=false;$('add').hidden=$('adds').hidden=!edit}
+async function load(){const q=await api('boot');role(q.me);docs=q.docs;live=true;last=Date.now();$('gate').hidden=true;build()}
+async function start(){$('gate').hidden=true;$('cnt').textContent='Loading rates…';$('list').innerHTML='';try{await load()}catch(e){if(e.out)return;$('cnt').textContent='';$('chd').textContent="Can't load the rates";$('list').innerHTML=`<li class="msg"><h2>Can't load the machines</h2><p>${E(e.msg||'Something went wrong.')}</p><button class="btn" id="again">Try again</button></li>`;$('again').onclick=start}}
+$('gf').onsubmit=async e=>{e.preventDefault();$('gb').disabled=true;$('gerr').textContent='';try{
+ if(temp){const a=$('gp1').value;if(a.length<6)throw{msg:'Use at least 6 characters.'};if(a!=$('gp2').value)throw{msg:"The two passwords don't match."};await api('setMyPw',{pw:a});$('gp1').value=$('gp2').value='';await start()}
+ else{if(!$('gu').value.trim()||!$('gp').value)throw{msg:'Enter your username and password.'};const q=await api('login',{user:$('gu').value,pw:$('gp').value});$('gp').value='';setTok(q.token);if(q.me.mustChange)gate('',true);else await start()}
+ }catch(x){if(!x.out)$('gerr').textContent=x.msg||'Something went wrong. Try again.'}$('gb').disabled=false};
+$('out').onclick=()=>{const t=tok;fetch(API_URL,{method:'POST',body:JSON.stringify({action:'logout',token:t})}).catch(()=>{});gate('')};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&live&&!$('dlg').open&&Date.now()-last>3e5)load().catch(()=>{})});
+tok?start():gate('');
+}
+</script></body></html>
